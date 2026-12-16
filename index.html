@@ -261,9 +261,9 @@ dialog h2{font-size:1.9rem;margin:0}
 <script>
 /* ===== ДАННЫЕ КЛИЕНТА: меняйте только этот блок ===== */
 const CONFIG = {
-  phone: '+375000000000',
+  phone: '/sync',
   hours: 'Ежедневно с 8:00 до 21:00',
-  telegram: 'https://t.me/+375000000000',
+  telegram: 'https://t.me/+',
   formEndpoint: '', // URL для приёма заявок (например, Formspree). Пусто = демо-режим
   prices: {
     'Слесарный ремонт': [['Замена тормозных колодок (ось)','от 0'],['Замена амортизатора','от 0'],['Замена ремня ГРМ','от 0'],['Замена сцепления','от 0'],['Ремонт подвески, нормо-час','от 0']],
@@ -329,7 +329,7 @@ $$('[data-form]').forEach(box => {
     const data = Object.fromEntries(new FormData(f));
     const num = data.phone.replace(/\D/g,'').replace(/^80/,'375');
     if (!data.car.trim() || !data.task.trim()) return err.textContent = 'Укажите автомобиль и что нужно сделать.';
-    if (!/^375(25|29|33|44)\d{7}$/.test(num)) return err.textContent = 'Введите номер в формате +375 (29) 123-45-67.';
+    if (!/^375(25|29|33|44)\d{7}$/.test(num)) return err.textContent = 'Введите номер в формате /sync.';
     err.textContent = '';
     const btn = f.querySelector('button'); btn.disabled = true;
     try {
